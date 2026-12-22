@@ -1,6 +1,6 @@
 ---
 name: implement-gh-issue
-description: "Implement one GitHub issue or a grouped set in the current session. Claim with a draft PR and deliver that same PR ready after independent review, verification and required CI."
+description: "Implement one GitHub issue or a grouped set in the current T3 Code thread. Claim with a draft PR and deliver that same PR ready after independent review, verification and required CI."
 ---
 
 # Deliver one pull request
@@ -9,12 +9,14 @@ Own one branch and PR for the entire group. Honor explicit endpoints such as loc
 
 For a long run, briefly outline the plan and update the user at significant transitions or blockers. Track issues, constraints, base, branch, claim, PR, issue commits, checks, review passes, reviewed SHA and later fixes across waits. On resume compare this record with live state and continue the existing work. Preserve the review count.
 
+Follow the [T3 delivery instructions](references/t3.md) when claiming, delegating, publishing or waiting. Keep work in this thread. A delegated child returns outstanding checks to its parent. End the child report with the full PR URL, head SHA and check and review states when a PR exists.
+
 ## Claim the right work
 
-1. Read project guidance and `git status --short --branch`. Resolve the host and repository. Read live issues, labels, states and relevant comments. Check for existing ownership and matching PRs. Verify identity, scope and authority before resuming one. Resolve collisions before claiming.
-2. Honor the requested base and branch. Otherwise fetch and pin the remote default branch and use a unique branch following project conventions. Verify any unpublished dependency separately from the PR target. In a prepared worktree confirm its identity, clean branch and starting SHA. Report a changed pinned base before adopting it. Isolate unrelated local work.
-3. For a new PR delivery, start with a clean index at the pinned base. Claim with an empty commit such as `git commit --allow-empty -m "chore: claim issue #41"`. Verify its sole parent and identical tree before pushing with upstream tracking. If project policy forbids empty commits, use its claim mechanism and open the draft at the first permitted commit.
-4. For PR delivery open the draft against the intended target. Keep requested title markers and one `Closes #<number>` per issue unless non-closing references or other wording were requested. Follow required host linking. On uncertain publication inspect the remote tip and PRs by repository, head and base before any retry. Recover a matching write. Never duplicate an ambiguous claim or PR.
+1. Read project guidance and `git status --short --branch`. Resolve the host and repository. Use `read_issue` for live issues, labels, states and relevant comments. Call `link_issue` with the full URL for each issue taken on. Check for existing ownership and matching PRs. Verify identity, scope and authority before resuming one. Resolve collisions before claiming.
+2. Honor the requested base and branch. Otherwise fetch and pin the remote default branch and use a unique branch following project conventions. Verify any unpublished dependency separately from the PR target. In a prepared worktree compare `t3_worktree_status` with Git and the handoff. Confirm the attached path, clean branch and starting SHA. Report a changed pinned base before adopting it. Isolate unrelated local work.
+3. For a new PR delivery, start with a clean index at the pinned base. Claim with an empty commit such as `git commit --allow-empty -m "chore: claim issue #41"`. Verify its sole parent and identical tree before publishing. If project policy forbids empty commits, use its claim mechanism and open the draft at the first permitted commit.
+4. For PR delivery use `pull_request_create` with `draft: true` and the intended base. It pushes and links the PR. Keep requested title markers and one `Closes #<number>` per issue unless non-closing references or other wording were requested. On uncertain publication inspect the remote tip and PRs by repository, head and base before any retry. Recover a matching write. Never duplicate an ambiguous claim or PR.
 
 ## Implement and prove the combined result
 
@@ -42,10 +44,10 @@ Commit and verify repairs. Repeat full review until clean, up to three complete 
 
 ## Verify delivery
 
-Push the verified commit to the same branch. Compare local, remote and PR heads. Update the same PR with intended title, references, behavior, cause, verification, risks and later fixes. Inspect actual workflow triggers and applicable required checks.
+Push the verified commit to the same branch. Compare local, remote and PR heads. Use `pull_request_update` on the same PR for the intended title, references, behavior, cause, verification, risks and later fixes. Inspect actual workflow triggers and applicable required checks.
 
 - Keep the draft until local evidence, review and draft-eligible required checks are satisfied. Then mark the same PR ready unless restricted to draft. Where all required checks run on drafts, require success before that transition. Where some run only on readiness, keep delivery pending until they finish.
 - Verify terminal results for the current head and applicable base. For synthetic merges verify both parents. Distinguish inapplicable jobs from skipped required work. Investigate absent runs and failure logs. Fix in-scope causes without weakening checks. Reverify changed code under the same review budget.
-- Finish available work before using supported event waits. Recheck live revisions on wake. If waiting is unavailable, report pending checks and the exact resume point.
+- Follow the T3 watch procedure for outstanding checks or reviews. Recheck live revisions on wake. If waiting is unavailable, report pending checks and the exact resume point.
 
 Read back URL, target, head, title, body, readiness and checks. Claim delivery only when the intended contents are live, verified heads match, required checks pass and review obligations are satisfied. Return branch, PR, claim, issue and fix SHAs, proved outcomes, CI, last independent verdict and SHA, later changes and residual risk. If blocked or limited to an earlier endpoint, report the actual state and remaining requirements.
